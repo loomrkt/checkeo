@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Checkeo",
+  "version": "1.0.0",
+  "description": "Analyse numérique et protection directement depuis Chrome.",
+  "action": {
+    "default_popup": "index.html",
+    "default_icon": "vite.svg"
+  },
+  "permissions": ["storage", "activeTab", "scripting"],
+  "host_permissions": ["http://localhost:5000/*"],
+  "background": {
+    "service_worker": "src/background.ts",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["src/content.ts"]
+    }
+  ]
+}
